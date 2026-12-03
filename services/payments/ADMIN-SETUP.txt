@@ -1,0 +1,43 @@
+ADMIN PANEL — LOCAL SETUP AND HOSTING
+
+Local URL: http://localhost:5174/admin
+Private sign-in details: services/payments/.admin-access.txt
+These credentials and the backend .env are ignored by Git.
+
+Start the backend from the project root:
+node services/payments/src/server.mjs
+
+The backend automatically applies its database schema.
+Existing orders remain intact. Forms are only reported successful after Neon saves them.
+Feedback and contact enquiries now go to the admin inbox rather than FormSubmit email.
+Previous FormSubmit messages are not imported.
+
+Dashboard sections:
+Overview, orders, templates, customers, template feedback, contact enquiries.
+Search and status filters run on the server. Lists contain 25 records per page.
+Export page downloads the visible page of filtered results as CSV.
+Message statuses are new, read, replied and archived. Status changes do not send email.
+Orders are read-only: payment status still comes from server-side Cashfree verification.
+All payment amounts are sandbox transactions. Dates use Asia/Kolkata.
+
+Security:
+Sign-in uses ADMIN_EMAIL and a salted scrypt ADMIN_PASSWORD_HASH.
+Sessions expire after 8 hours and are revoked on sign-out.
+Only hashed session tokens are stored in the database; browser tokens stay in memory.
+Refreshing the browser requires sign-in again.
+Sign-in and public form submissions are rate limited.
+Public form submissions use unique request IDs to prevent duplicates on retries.
+
+Before hosting (nothing is deployed automatically):
+1. Set ADMIN_EMAIL and ADMIN_PASSWORD_HASH privately on the backend host.
+2. Set DATABASE_URL and existing backend configuration on that host.
+3. Set FRONTEND_URL to your exact HTTPS website origin.
+4. Set VITE_API_URL to the HTTPS backend URL when building the frontend.
+5. Leave CHECKOUT_ENABLED=false until payment launch is separately approved.
+6. Deploy and verify sign-in, both forms, and the complete sandbox payment flow.
+
+The local setup script creates a random password once:
+node services/payments/src/setup-admin.mjs
+For a new password, replace the ADMIN_PASSWORD_HASH privately using hashPassword
+from src/admin.mjs, then revoke existing admin_sessions in the database.
+Never paste a password or API secret into frontend source code.
