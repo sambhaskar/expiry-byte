@@ -1,0 +1,50 @@
+/* Preserve the supplied sections' design tokens without changing other pages. */
+.imported-home {
+  --background: hsl(0 0% 100%);
+  --muted: hsl(228 100% 98%);
+  --accent: hsl(231.2 100% 93.3%);
+  --accent-foreground: hsl(231.4 51.2% 8%);
+  --border: hsl(228 25% 92.2%);
+  --ds-space-lg: 1.75rem;
+  --ds-space-xl: 3rem;
+  --ds-space-2xl: 5rem;
+  --ds-space-3xl: 9rem;
+  --font-heading: Manrope, sans-serif;
+  --font-display: Manrope, sans-serif;
+  --font-body: Poppins, sans-serif;
+  --font-caption: Poppins, sans-serif;
+  --font-label: Poppins, sans-serif;
+  --text-display: 7.1875rem;
+  --text-display--line-height: .97;
+  --text-display--letter-spacing: -.035em;
+  --text-heading: 3.42rem;
+  --text-heading--line-height: 1.04;
+  --text-heading--letter-spacing: -.035em;
+  font-family: var(--font-body);
+}
+.imported-home h1,
+.imported-home h2,
+.imported-home h3 { font-family: Manrope, sans-serif; }
+.imported-home .font-heading { font-family: Manrope, sans-serif; }
+.imported-home .type-display { line-height: .97; letter-spacing: -.035em; }
+.imported-home .type-heading { line-height: 1.04; letter-spacing: -.035em; }
+.imported-home .type-display { font-weight: 800; }
+.imported-home .type-caption { font-weight: 500; letter-spacing: .06em; }
+.imported-home .ds-tab { font-family: Manrope, sans-serif; }
+.imported-home .ds-button { font-family: Poppins, sans-serif; letter-spacing: .01em; }
+.imported-home #services { scroll-margin-top: 7rem; }
+.imported-home #services [role="tabpanel"] h3 { font-size: clamp(2.5rem, 5vw, 6rem); }
+@media (max-width: 639px) {
+  .imported-home { --ds-space-3xl: 5rem; }
+  .imported-home h1.type-display { font-size: clamp(2.6rem, 11vw, 3.75rem); }
+  .imported-home #services h2 { font-size: clamp(2.25rem, 9vw, 3rem); }
+  .imported-home #services [role="tabpanel"] { min-height: 480px; padding: 1.5rem; }
+  .imported-home #services [role="tabpanel"] h3 { font-size: clamp(2.5rem, 10vw, 3.75rem); overflow-wrap: anywhere; }
+  .imported-home #services [role="tabpanel"] > div:first-of-type > span { font-size: 110px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .imported-home *, .imported-home *::before, .imported-home *::after {
+    animation: none !important;
+    transition-duration: .01ms !important;
+  }
+}

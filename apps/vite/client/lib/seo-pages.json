@@ -1,0 +1,180 @@
+{
+    "home":  {
+                 "title":  "Experibyte – Animated Websites, React Templates \u0026 Web Apps",
+                 "description":  "Experibyte designs and develops fast websites, animated digital experiences, custom web applications and practical AI integrations.",
+                 "keywords":  [
+                                  "animation website template",
+                                  "animated website templates",
+                                  "React template",
+                                  "React website template",
+                                  "Next.js template",
+                                  "HTML animation template",
+                                  "mouse cursor website",
+                                  "mouse interaction website",
+                                  "scrolling website",
+                                  "scroll animation website",
+                                  "fully animated website",
+                                  "creative website",
+                                  "creative animation website",
+                                  "parallax website",
+                                  "website animation agency",
+                                  "web design agency India",
+                                  "Experibyte"
+                              ]
+             },
+    "pages":  {
+                  "services":  {
+                                   "name":  "Services",
+                                   "priority":  "0.9",
+                                   "title":  "Services – Websites, Web Apps, AI \u0026 SEO | Experibyte",
+                                   "description":  "Explore website development, interactive web design, custom applications, AI integration, UI/UX and SEO services from Experibyte."
+                               },
+                  "services/website-development":  {
+                                                       "name":  "Website Development",
+                                                       "priority":  "0.8",
+                                                       "title":  "Website Development | Experibyte",
+                                                       "description":  "Custom, responsive website development for startups and growing businesses. Build a clear, fast and effective online presence."
+                                                   },
+                  "services/animated-websites":  {
+                                                     "name":  "Animated \u0026 Scroll Websites",
+                                                     "priority":  "0.8",
+                                                     "title":  "Animated \u0026 Scroll Websites | Experibyte",
+                                                     "description":  "Interactive, scroll-driven websites and digital storytelling experiences designed for visual impact, usability and performance."
+                                                 },
+                  "services/web-applications":  {
+                                                    "name":  "Web Applications",
+                                                    "priority":  "0.8",
+                                                    "title":  "Custom Web Applications | Experibyte",
+                                                    "description":  "Custom web applications, portals, dashboards and workflows designed around your business and users."
+                                                },
+                  "services/ai-integration":  {
+                                                  "name":  "AI Integration \u0026 Automation",
+                                                  "priority":  "0.8",
+                                                  "title":  "AI Integration \u0026 Automation | Experibyte",
+                                                  "description":  "Explore practical AI integration and business automation for customer support, information access and repetitive tasks."
+                                              },
+                  "services/ui-ux-design":  {
+                                                "name":  "UI/UX Design",
+                                                "priority":  "0.8",
+                                                "title":  "UI/UX Design | Experibyte",
+                                                "description":  "UI/UX design for websites, dashboards and web applications—from user flows and wireframes to responsive interfaces."
+                                            },
+                  "services/seo":  {
+                                       "name":  "SEO \u0026 Website Growth",
+                                       "priority":  "0.8",
+                                       "title":  "SEO \u0026 Website Growth | Experibyte",
+                                       "description":  "Technical, on-page and local SEO services to strengthen website foundations and support ongoing organic visibility."
+                                   },
+                  "solutions":  {
+                                    "name":  "Solutions",
+                                    "priority":  "0.8",
+                                    "title":  "Solutions by Business Need | Experibyte",
+                                    "description":  "Digital solutions for startups, e-commerce, healthcare, real estate, education, agencies and other businesses."
+                                },
+                  "templates":  {
+                                    "name":  "Templates",
+                                    "priority":  "0.8",
+                                    "title":  "React \u0026 Next.js Website Templates in INR | Experibyte",
+                                    "description":  "Preview website templates, watch recorded walkthroughs and choose source-code projects with npm setup guides. All prices in INR."
+                                },
+                  "about":  {
+                                "name":  "About",
+                                "priority":  "0.7",
+                                "title":  "About Experibyte – Design \u0026 Web Engineering",
+                                "description":  "Learn about Experibyte’s approach to design, web engineering, motion and business-focused digital technology."
+                            },
+                  "process":  {
+                                  "name":  "Our Process",
+                                  "priority":  "0.6",
+                                  "title":  "Our Process | Experibyte",
+                                  "description":  "How Experibyte projects move from discovery and design to build, launch and ongoing improvement, with a written quote before work begins."
+                              },
+                  "technologies":  {
+                                       "name":  "Technologies",
+                                       "priority":  "0.6",
+                                       "title":  "Technologies | Experibyte",
+                                       "description":  "The technology approach behind Experibyte websites and applications: React, Next.js, HTML, CSS and JavaScript, motion, integrations and design-to-code."
+                                   },
+                  "pricing":  {
+                                  "name":  "Pricing",
+                                  "priority":  "0.8",
+                                  "title":  "Pricing – Websites, Web Apps \u0026 SEO | Experibyte",
+                                  "description":  "Website packages from ₹14,999, web apps from ₹1,29,999 and Local SEO from ₹12,999 a month, with a written quote before work begins."
+                              },
+                  "insights":  {
+                                   "name":  "Insights",
+                                   "priority":  "0.6",
+                                   "title":  "Insights | Experibyte",
+                                   "description":  "Practical perspectives on website development, user experience, performance, animation, web applications and AI."
+                               },
+                  "insights/what-makes-a-good-business-website":  {
+                                                                      "name":  "What makes a good business website in 2026?",
+                                                                      "priority":  "0.6",
+                                                                      "title":  "What makes a good business website in 2026? | Experibyte",
+                                                                      "description":  "Clear positioning, simple navigation, mobile usability, speed and purposeful calls to action: the parts of a business website that decide whether a visitor stays and gets in touch.",
+                                                                      "article":  {
+                                                                                      "title":  "What makes a good business website in 2026?",
+                                                                                      "description":  "Clear positioning, simple navigation, mobile usability, speed and purposeful calls to action: the parts of a business website that decide whether a visitor stays and gets in touch.",
+                                                                                      "category":  "Web Development"
+                                                                                  }
+                                                                  },
+                  "insights/when-to-use-scroll-animation":  {
+                                                                "name":  "When should you use scroll animation on a website?",
+                                                                "priority":  "0.6",
+                                                                "title":  "When should you use scroll animation on a website? | Experibyte",
+                                                                "description":  "Scroll animation can make a complex story easier to follow, but only when it supports the content. How to decide where motion helps, where it hurts, and how to plan it well.",
+                                                                "article":  {
+                                                                                "title":  "When should you use scroll animation on a website?",
+                                                                                "description":  "Scroll animation can make a complex story easier to follow, but only when it supports the content. How to decide where motion helps, where it hurts, and how to plan it well.",
+                                                                                "category":  "Digital Experiences"
+                                                                            }
+                                                            },
+                  "insights/website-or-web-app":  {
+                                                      "name":  "Website or web app: which does your business need?",
+                                                      "priority":  "0.6",
+                                                      "title":  "Website or web app: which does your business need? | Experibyte",
+                                                      "description":  "A website communicates; a web application lets people do things. How to tell which one your business needs, when you need both, and how to scope the right first version.",
+                                                      "article":  {
+                                                                      "title":  "Website or web app: which does your business need?",
+                                                                      "description":  "A website communicates; a web application lets people do things. How to tell which one your business needs, when you need both, and how to scope the right first version.",
+                                                                      "category":  "Web Applications"
+                                                                  }
+                                                  },
+                  "insights/where-ai-can-help-a-small-business":  {
+                                                                      "name":  "Where can AI help a small business today?",
+                                                                      "priority":  "0.6",
+                                                                      "title":  "Where can AI help a small business today? | Experibyte",
+                                                                      "description":  "Practical, low-risk ways small businesses can use AI today, from answering common questions to routing enquiries, and how to judge whether it is working.",
+                                                                      "article":  {
+                                                                                      "title":  "Where can AI help a small business today?",
+                                                                                      "description":  "Practical, low-risk ways small businesses can use AI today, from answering common questions to routing enquiries, and how to judge whether it is working.",
+                                                                                      "category":  "AI \u0026 Automation"
+                                                                                  }
+                                                                  },
+                  "contact":  {
+                                  "name":  "Contact",
+                                  "priority":  "0.8",
+                                  "title":  "Contact Experibyte",
+                                  "description":  "Contact Experibyte to discuss a website, interactive experience, application or AI integration project."
+                              },
+                  "templates/cart":  {
+                                         "name":  "Template Cart",
+                                         "title":  "Your Template Cart | Experibyte",
+                                         "description":  "Review your selected website templates. All prices and payments are in Indian rupees.",
+                                         "priority":  "0.1",
+                                         "noindex":  true
+                                     }
+              },
+    "legal":  [
+                  {
+                      "path":  "privacy-policy",
+                      "title":  "Privacy Policy | Experibyte",
+                      "description":  "Learn how Experibyte handles information submitted through its website enquiry form."
+                  },
+                  {
+                      "path":  "terms",
+                      "title":  "Terms \u0026 Conditions | Experibyte",
+                      "description":  "General terms for Experibyte website and application projects."
+                  }
+              ]
+}

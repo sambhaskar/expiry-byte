@@ -1,0 +1,10 @@
+/* Tailwind v4 gives buttons the default arrow cursor. Everything clickable on this site shows the hand. */
+button:not(:disabled),
+[role="button"]:not([aria-disabled="true"]),
+[role="tab"],
+select,
+summary,
+label:has(> input[type="checkbox"]),
+input[type="checkbox"] {
+  cursor: pointer;
+}
