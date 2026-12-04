@@ -9,7 +9,7 @@
     "version": "1.0.0",
     "poster": "/template-media/noctua-cacao/poster.webp",
     "video": "/template-media/noctua-cacao/preview.webm",
-    "readyForSale": false
+    "readyForSale": true
   },
   {
     "id": "nocturne-studio",
@@ -21,7 +21,7 @@
     "version": "1.0.0",
     "poster": "/template-media/nocturne-studio/poster.webp",
     "video": "/template-media/nocturne-studio/preview.webm",
-    "readyForSale": false
+    "readyForSale": true
   },
   {
     "id": "bubblenana",
@@ -33,7 +33,7 @@
     "version": "1.0.0",
     "poster": "/template-media/bubblenana/poster.webp",
     "video": "/template-media/bubblenana/preview.webm",
-    "readyForSale": false
+    "readyForSale": true
   },
   {
     "id": "zippi-product",
@@ -45,7 +45,7 @@
     "version": "1.0.0",
     "poster": "/template-media/zippi-product/poster.webp",
     "video": "/template-media/zippi-product/preview.webm",
-    "readyForSale": false
+    "readyForSale": true
   },
   {
     "id": "zippi-smart",
@@ -57,7 +57,7 @@
     "version": "1.0.0",
     "poster": "/template-media/zippi-smart/poster.webp",
     "video": "/template-media/zippi-smart/preview.webm",
-    "readyForSale": false
+    "readyForSale": true
   },
   {
     "id": "zippi-colour",
@@ -69,7 +69,7 @@
     "version": "1.0.0",
     "poster": "/template-media/zippi-colour/poster.webp",
     "video": "/template-media/zippi-colour/preview.webm",
-    "readyForSale": false
+    "readyForSale": true
   },
   {
     "id": "nectar-3d",
@@ -81,7 +81,7 @@
     "version": "1.0.0",
     "poster": "/template-media/nectar-3d/poster.webp",
     "video": "/template-media/nectar-3d/preview.webm",
-    "readyForSale": false
+    "readyForSale": true
   },
   {
     "id": "nocturne-agency",
@@ -93,7 +93,7 @@
     "version": "1.0.0",
     "poster": "/template-media/nocturne-agency/poster.webp",
     "video": "/template-media/nocturne-agency/preview.mp4",
-    "readyForSale": false,
+    "readyForSale": true,
     "videoFallback": "/template-media/nocturne-agency/preview.webm"
   },
   {
@@ -106,7 +106,7 @@
     "version": "1.0.0",
     "poster": "/template-media/soma-next/poster.webp",
     "video": "/template-media/soma-next/preview.webm",
-    "readyForSale": false
+    "readyForSale": true
   },
   {
     "id": "soma-react",
@@ -118,6 +118,6 @@
     "version": "1.0.0",
     "poster": "/template-media/soma-react/poster.webp",
     "video": "/template-media/soma-react/preview.webm",
-    "readyForSale": false
+    "readyForSale": true
   }
 ]
