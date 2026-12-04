@@ -22,3 +22,7 @@ CREATE TABLE IF NOT EXISTS payment_webhook_events (
   order_id TEXT NOT NULL REFERENCES payment_orders(id),
   received_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
+
+-- Existing orders were all sandbox orders before production support.
+ALTER TABLE payment_orders ADD COLUMN IF NOT EXISTS mode TEXT NOT NULL DEFAULT 'sandbox' CHECK(mode IN ('sandbox','production'));
+CREATE INDEX IF NOT EXISTS payment_orders_environment ON payment_orders(mode,created_at DESC);

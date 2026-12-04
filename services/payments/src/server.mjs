@@ -4,7 +4,7 @@ import { readFileSync, createReadStream } from 'node:fs'
 import { pipeline } from 'node:stream/promises'
 import { readSettings } from './config.mjs'
 import { createStore } from './store.mjs'
-import { createCashfree, PaymentError } from './cashfree.mjs'
+import { createCashfree, PaymentError, paymentMode } from './cashfree.mjs'
 import { createPayments } from './payments.mjs'
 import { createAdmin } from './admin.mjs'
 import { createAdminRouter } from './admin-router.mjs'
@@ -58,7 +58,7 @@ export function createPaymentServer({ payments, admin, store, settings = {} } = 
       }
       if (origin && origin !== allowedOrigin) throw new PaymentError(403, 'This website is not allowed.')
       if (url.pathname === '/api/store/config' && request.method === 'GET') {
-        json(response, 200, { mode: 'sandbox', enabled: settings.CASHFREE_ENV === 'sandbox' && settings.CHECKOUT_ENABLED === 'true' })
+        json(response, 200, await payments.configuration())
         return
       }
       if (url.pathname === '/api/store/checkout' && request.method === 'POST') {
@@ -97,7 +97,7 @@ export function createPaymentServer({ payments, admin, store, settings = {} } = 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   try {
     const settings = readSettings()
-    if (settings.CASHFREE_ENV !== 'sandbox') throw new Error('Only sandbox mode is enabled in this version.')
+    const mode = paymentMode(settings)
     const store = createStore(settings.DATABASE_URL)
     await store.migrate()
     const catalog = JSON.parse(readFileSync(new URL('../catalog.json', import.meta.url), 'utf8'))
@@ -108,7 +108,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     const server = createPaymentServer({ payments, admin, store, settings })
     server.requestTimeout = 30000
     server.headersTimeout = 10000
-    server.listen(port, '0.0.0.0', () => console.log(`Experibyte sandbox backend listening on port ${port}`))
+    server.listen(port, '0.0.0.0', () => console.log(`Experibyte ${mode} backend listening on port ${port}`))
     const shutdown = () => {
       server.close(async () => { await store.close(); process.exit(0) })
       setTimeout(() => process.exit(1), 10000).unref()

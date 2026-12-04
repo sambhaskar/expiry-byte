@@ -37,7 +37,7 @@ test('checkout uses server prices and safely reuses the same request', async () 
   assert.equal(a.amountPaise, 249900); assert.equal(a.orderId, b.orderId); assert.equal(f.creates, 1)
   await assert.rejects(f.service.checkout({ ...buyer, name: 'Another buyer' }, f.key, f.token), { status: 409 })
 })
-test('production and disabled checkout cannot create an order', async () => {
+test('unapproved production and disabled checkout cannot create an order', async () => {
   for (const options of [{ CASHFREE_ENV: 'production' }, { CHECKOUT_ENABLED: 'false' }]) {
     const f = setup(options); await assert.rejects(f.service.checkout(buyer, f.key, f.token), { status: 503 }); assert.equal(f.creates, 0)
   }
