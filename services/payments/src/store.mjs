@@ -55,6 +55,12 @@ export function createStore(connectionString) {
       finally { client.release() }
       return this.getOrder(id)
     },
+    // Download-access emails.
+    async claimConfirmation(id) { return (await pool.query("UPDATE payment_orders SET confirmation_sent_at=NOW() WHERE id=$1 AND status='paid' AND confirmation_sent_at IS NULL RETURNING id", [id])).rowCount === 1 },
+    async releaseConfirmation(id) { await pool.query('UPDATE payment_orders SET confirmation_sent_at=NULL WHERE id=$1', [id]) },
+    async addAccessToken(orderId, tokenHash, expiresAt) { await pool.query('DELETE FROM order_access_tokens WHERE expires_at < NOW()'); await pool.query('INSERT INTO order_access_tokens(token_hash,order_id,expires_at) VALUES($1,$2,$3) ON CONFLICT(token_hash) DO NOTHING', [tokenHash, orderId, expiresAt]) },
+    async hasAccessToken(orderId, tokenHash) { return (await pool.query('SELECT 1 FROM order_access_tokens WHERE token_hash=$1 AND order_id=$2 AND expires_at>NOW()', [tokenHash, orderId])).rowCount === 1 },
+    async paidOrdersByEmail(email, mode, limit = 5) { return (await pool.query("SELECT * FROM payment_orders WHERE status='paid' AND mode=$2 AND LOWER(customer->>'email')=$1 ORDER BY paid_at DESC NULLS LAST LIMIT $3", [email, mode, limit])).rows.map(mapOrder) },
     async recordWebhook(key, orderId) { await pool.query('INSERT INTO payment_webhook_events(event_key, order_id) VALUES($1,$2) ON CONFLICT(event_key) DO NOTHING', [key, orderId]) },
     close() { return pool.end() },
   }

@@ -64,3 +64,17 @@ test('all admin data is private and CORS, updates, expiry and sign-in limits are
   for (let i=0;i<10;i++) await fetch(base + '/api/admin/login', {method:'POST',headers,body:JSON.stringify({email,password:'wrong'})})
   assert.equal((await fetch(base + '/api/admin/login', {method:'POST',headers,body:JSON.stringify({email,password:'wrong'})})).status,429)
 })
+
+test('admin reporting separates sandbox and production, defaulting to the server mode', async () => {
+  const { admin, store, settings } = await setup()
+  const seen = []
+  store.adminData = async (resource, options) => { seen.push(options); return { resource, rows: [] } }
+  await admin.data('orders', new URLSearchParams())
+  assert.equal(seen.at(-1).environment, 'sandbox')
+  settings.CASHFREE_ENV = 'production'
+  await admin.data('overview', new URLSearchParams())
+  assert.equal(seen.at(-1).environment, 'production'); assert.equal(seen.at(-1).defaultMode, 'production')
+  for (const environment of ['sandbox', 'all', 'production']) { await admin.data('customers', new URLSearchParams({ environment })); assert.equal(seen.at(-1).environment, environment) }
+  await assert.rejects(admin.data('orders', new URLSearchParams({ environment: "production' OR 1=1" })), { status: 400 })
+  await assert.rejects(admin.data('orders', new URLSearchParams({ environment: 'live' })), { status: 400 })
+})
