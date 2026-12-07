@@ -89,6 +89,7 @@ export function ContactPage() {
           <p className="contact-hero__lede">{hero.text}</p>
           <dl className="contact-hero__details">
             <div><dt>{details.title}</dt><dd><a href={`mailto:${email}`}>{email}</a></dd></div>
+            <div><dt>WhatsApp</dt><dd><a href="https://wa.me/918300587608" target="_blank" rel="noopener noreferrer">+91 83005 87608</a></dd></div>
             <div><dt>Where we work</dt><dd>{where}</dd></div>
             <div><dt>{reassurance.title}</dt><dd>{reassurance.text}</dd></div>
           </dl>

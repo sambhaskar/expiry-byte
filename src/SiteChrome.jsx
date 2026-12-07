@@ -100,7 +100,7 @@ export function SiteFooter({ activePage = 'home' }) {
               </>
             )}
           <div><b>Legal</b><a href="/privacy-policy/">Privacy Policy</a><a href="/terms/">Terms &amp; Conditions</a></div>
-          <div data-nosnippet><b>Contact</b><a href="mailto:hello@experibyte.com">hello@experibyte.com</a><span>Working with clients across India and worldwide.</span></div>
+          <div data-nosnippet><b>Contact</b><a href="mailto:hello@experibyte.com">hello@experibyte.com</a><a href="https://wa.me/918300587608" target="_blank" rel="noopener noreferrer">WhatsApp +91 83005 87608</a><span>Working with clients across India and worldwide.</span></div>
         </div>
       </div>
       <a href={topHref} className="back-top">BACK TO TOP ↑</a>

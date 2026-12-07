@@ -566,7 +566,7 @@ export default function V2Page() {
               <p>Tell us about your project and we'll reply within 24 hours with ideas and a quote.</p>
               <div className="contact-links">
                 <p>📧 <a href="mailto:hello@experibyte.com">hello@experibyte.com</a></p>
-                <p>💬 WhatsApp: +91 XXXXX XXXXX (Mon–Sat, 10am–7pm IST)</p>
+                <p>💬 WhatsApp: <a href="https://wa.me/918300587608" target="_blank" rel="noopener noreferrer">+91 83005 87608</a> (Mon–Sat, 10am–7pm IST)</p>
                 <p>📍 Working with clients across India and worldwide</p>
               </div>
             </div>
