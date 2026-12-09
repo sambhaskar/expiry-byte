@@ -88,10 +88,13 @@ export function createPayments({ store, cashfree, catalog, settings, storage = c
       if (!Array.isArray(payload.productIds) || payload.productIds.length < 1 || payload.productIds.length > 10 || payload.productIds.some(id => typeof id !== 'string') || new Set(payload.productIds).size !== payload.productIds.length) throw new PaymentError(400, 'Choose between one and ten different templates.')
       const customer = { name: String(payload.name || '').trim(), email: String(payload.email || '').trim().toLowerCase(), phone: String(payload.phone || '').replace(/[\s()-]/g, '').replace(/^\+91/, '') }
       if (!customer.name || customer.name.length > 100 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(customer.email) || customer.email.length > 254 || !/^[6-9]\d{9}$/.test(customer.phone)) throw new PaymentError(400, 'Enter a name, valid email and 10-digit Indian mobile number.')
+      // Temporary live-test price: only for the one buyer email named in LIVE_TEST_EMAIL. Remove both settings after testing.
+      const testEmail = String(settings.LIVE_TEST_EMAIL || '').trim().toLowerCase()
+      const testPriceInr = testEmail && /^\d{1,3}$/.test(String(settings.LIVE_TEST_PRICE_INR || '')) ? Number(settings.LIVE_TEST_PRICE_INR) : 0
       const items = [...payload.productIds].sort().map(id => {
         const product = products.get(id)
         if (!product || (mode === 'production' && product.readyForSale !== true) || !Number.isSafeInteger(product.priceInr) || product.priceInr < 1) throw new PaymentError(400, 'One of the selected templates is unavailable.')
-        return { id: product.id, name: product.name, version: product.version, pricePaise: product.priceInr * 100, file: `${product.id}-${product.version}.zip` }
+        return { id: product.id, name: product.name, version: product.version, pricePaise: (testPriceInr && customer.email === testEmail ? testPriceInr : product.priceInr) * 100, file: `${product.id}-${product.version}.zip` }
       })
       if (mode === 'production') for (const item of items) await downloadFile(item)
       const amountPaise = items.reduce((total, item) => total + item.pricePaise, 0)
