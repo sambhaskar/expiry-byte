@@ -3,7 +3,6 @@ import { Outlet, useLocation } from "react-router-dom"
 import { MotionConfig, motion } from "framer-motion"
 import { Nav } from "./Nav"
 import { SiteFooter } from "./SiteFooter"
-import { Cursor } from "./Cursor"
 import { WhatsAppButton } from "./WhatsAppButton"
 import { scrollToTop, startSmoothScroll } from "../lib/smooth"
 import { ScrollTrigger } from "../lib/gsap"
@@ -25,7 +24,6 @@ export function SiteLayout() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen overflow-x-clip bg-background text-foreground antialiased selection:bg-secondary selection:text-secondary-foreground" data-oid="b53eff3fad">
-        <Cursor />
         <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-[3] opacity-[0.04] mix-blend-multiply" style={{ backgroundImage: grain }} data-oid="08e35b1e6c" data-oid-style-dynamic="backgroundImage" />
         <Nav />
         {/* Opacity only — transforms here would break ScrollTrigger pinning */}
