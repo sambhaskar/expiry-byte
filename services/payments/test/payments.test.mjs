@@ -37,7 +37,18 @@ test('checkout uses server prices and safely reuses the same request', async () 
   assert.equal(a.amountPaise, 249900); assert.equal(a.orderId, b.orderId); assert.equal(f.creates, 1)
   await assert.rejects(f.service.checkout({ ...buyer, name: 'Another buyer' }, f.key, f.token), { status: 409 })
 })
-test('production and disabled checkout cannot create an order', async () => {
+test('temporary test price applies only to the named test email', async () => {
+  const f = setup({ LIVE_TEST_EMAIL: 'Owner@Example.com', LIVE_TEST_PRICE_INR: '1' })
+  const own = await f.service.checkout({ ...buyer, email: 'owner@example.com' }, f.key, f.token)
+  assert.equal(own.amountPaise, 100)
+  const other = setup({ LIVE_TEST_EMAIL: 'owner@example.com', LIVE_TEST_PRICE_INR: '1' })
+  assert.equal((await other.service.checkout(buyer, other.key, other.token)).amountPaise, 249900)
+  const bad = setup({ LIVE_TEST_EMAIL: 'owner@example.com', LIVE_TEST_PRICE_INR: '0.5' })
+  assert.equal((await bad.service.checkout({ ...buyer, email: 'owner@example.com' }, bad.key, bad.token)).amountPaise, 249900)
+  const unset = setup({ LIVE_TEST_PRICE_INR: '1' })
+  assert.equal((await unset.service.checkout(buyer, unset.key, unset.token)).amountPaise, 249900)
+})
+test('unapproved production and disabled checkout cannot create an order', async () => {
   for (const options of [{ CASHFREE_ENV: 'production' }, { CHECKOUT_ENABLED: 'false' }]) {
     const f = setup(options); await assert.rejects(f.service.checkout(buyer, f.key, f.token), { status: 503 }); assert.equal(f.creates, 0)
   }

@@ -34,7 +34,10 @@ export function createAdmin({ store, settings, catalog }) {
       const page = Math.max(1, Math.min(100000, Number.parseInt(query.get('page') || '1', 10) || 1))
       const search = (query.get('search') || '').trim().slice(0, 120)
       const status = query.get('status') || ''
-      return store.adminData(resource, { page, search, status, catalog })
+      const defaultMode = ['sandbox', 'production'].includes(settings.CASHFREE_ENV) ? settings.CASHFREE_ENV : 'sandbox'
+      const requested = query.get('environment') || defaultMode
+      if (!['sandbox', 'production', 'all'].includes(requested)) throw new PaymentError(400, 'Choose sandbox, production or all.')
+      return store.adminData(resource, { page, search, status, catalog, environment: requested, defaultMode })
     },
     async update(id, body) {
       if (!['new', 'read', 'replied', 'archived'].includes(body.status)) throw new PaymentError(400, 'Choose a valid message status.')
