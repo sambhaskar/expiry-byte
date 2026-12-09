@@ -48,6 +48,17 @@ test('temporary test price applies only to the named test email', async () => {
   const unset = setup({ LIVE_TEST_PRICE_INR: '1' })
   assert.equal((await unset.service.checkout(buyer, unset.key, unset.token)).amountPaise, 249900)
 })
+test('a catalogue entry can reuse an existing ZIP through a safe explicit file name', async () => {
+  const original = [...catalog]
+  catalog.push({ id: 'one-rupee', name: 'Test', version: '1.0.0', priceInr: 1, file: 'sample-1.0.0.zip' }, { id: 'bad-file', name: 'Bad', version: '1.0.0', priceInr: 1, file: '../secret.zip' })
+  try {
+    const f = setup(); const ok = await f.service.checkout({ ...buyer, productIds: ['one-rupee'] }, f.key, f.token)
+    assert.equal(ok.amountPaise, 100)
+    assert.equal(f.records.get(ok.orderId).items[0].file, 'sample-1.0.0.zip')
+    const g = setup(); const bad = await g.service.checkout({ ...buyer, productIds: ['bad-file'] }, g.key, g.token)
+    assert.equal(g.records.get(bad.orderId).items[0].file, 'bad-file-1.0.0.zip')
+  } finally { catalog.length = 0; catalog.push(...original) }
+})
 test('unapproved production and disabled checkout cannot create an order', async () => {
   for (const options of [{ CASHFREE_ENV: 'production' }, { CHECKOUT_ENABLED: 'false' }]) {
     const f = setup(options); await assert.rejects(f.service.checkout(buyer, f.key, f.token), { status: 503 }); assert.equal(f.creates, 0)

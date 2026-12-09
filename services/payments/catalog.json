@@ -119,5 +119,18 @@
     "poster": "/template-media/soma-react/poster.webp",
     "video": "/template-media/soma-react/preview.webm",
     "readyForSale": true
+  },
+  {
+    "id": "payment-test-1rs",
+    "name": "Payment Test Template (Rs 1)",
+    "category": "Hospitality",
+    "framework": "React",
+    "summary": "A one-rupee copy of the Boutique Stay website, used to test live checkout and downloads. Same files as the full template.",
+    "priceInr": 1,
+    "version": "1.0.0",
+    "poster": "/template-media/soma-react/poster.webp",
+    "video": "/template-media/soma-react/preview.webm",
+    "readyForSale": true,
+    "file": "soma-react-1.0.0.zip"
   }
 ]

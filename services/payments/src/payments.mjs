@@ -11,6 +11,8 @@ const tokenValid = token => typeof token === 'string' && /^[A-Za-z0-9_-]{43,128}
 
 export function createPayments({ store, cashfree, catalog, settings, storage = createStorage(settings), email = createEmail(settings) }) {
   const mode = paymentMode(settings)
+  // A catalogue entry may reuse an existing ZIP through an explicit "file" name (only plain .zip names are accepted).
+  const productFile = product => (typeof product.file === 'string' && /^[A-Za-z0-9._-]+\.zip$/.test(product.file) ? product.file : `${product.id}-${product.version}.zip`)
   const products = new Map(catalog.filter(product => !product.hidden).map(product => [product.id, product]))
   function enabled() {
     if (settings.CHECKOUT_ENABLED !== 'true') throw new PaymentError(503, 'Checkout is not enabled.')
@@ -77,7 +79,7 @@ export function createPayments({ store, cashfree, catalog, settings, storage = c
         if (mode === 'production') {
           const offered = [...products.values()].filter(product => product.readyForSale === true)
           if (!offered.length) return { mode, enabled: false, emails: emailsAllowed() }
-          await Promise.all(offered.map(product => downloadFile({ file: `${product.id}-${product.version}.zip` })))
+          await Promise.all(offered.map(product => downloadFile({ file: productFile(product) })))
         }
         return { mode, enabled: true, emails: emailsAllowed() }
       } catch { return { mode, enabled: false, emails: emailsAllowed() } }
@@ -94,7 +96,7 @@ export function createPayments({ store, cashfree, catalog, settings, storage = c
       const items = [...payload.productIds].sort().map(id => {
         const product = products.get(id)
         if (!product || (mode === 'production' && product.readyForSale !== true) || !Number.isSafeInteger(product.priceInr) || product.priceInr < 1) throw new PaymentError(400, 'One of the selected templates is unavailable.')
-        return { id: product.id, name: product.name, version: product.version, pricePaise: (testPriceInr && customer.email === testEmail ? testPriceInr : product.priceInr) * 100, file: `${product.id}-${product.version}.zip` }
+        return { id: product.id, name: product.name, version: product.version, pricePaise: (testPriceInr && customer.email === testEmail ? testPriceInr : product.priceInr) * 100, file: productFile(product) }
       })
       if (mode === 'production') for (const item of items) await downloadFile(item)
       const amountPaise = items.reduce((total, item) => total + item.pricePaise, 0)
