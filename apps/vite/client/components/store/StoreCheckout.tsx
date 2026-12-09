@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react"
 import { Link } from "react-router-dom"
-import { ArrowUpRight, Check, Download, Loader2, LockKeyhole, ShieldCheck } from "lucide-react"
+import { ArrowUpRight, Check, Download, Loader2, ShieldCheck } from "lucide-react"
 import { inr } from "../../lib/template-store"
 import { backendUrl } from "../../lib/backend"
 import { startDownload } from "../../lib/orderDownload"
@@ -170,7 +170,7 @@ export function StoreCheckout({ productIds, onComplete }: { productIds: string[]
   if (phase === "closed") return <section className="sandbox-checkout" aria-label="Checkout"><button type="button" disabled>Checkout opens soon</button><p className="sandbox-explainer">You can preview templates and save your selection now. Purchases and paid downloads will open when checkout is available.</p></section>
 
   return <section className="sandbox-checkout" aria-label="Checkout">
-    <p className="sandbox-badge">{sandbox ? <ShieldCheck size={16} aria-hidden="true" /> : <LockKeyhole size={16} aria-hidden="true" />}{sandbox ? "Sandbox test · no real money" : "Secure payment · Cashfree"}</p>
+    {sandbox && <p className="sandbox-badge"><ShieldCheck size={16} aria-hidden="true" />Sandbox test · no real money</p>}
     {order?.status === "paid" ? <div className="sandbox-success" aria-labelledby="payment-success-heading">
       <div className="sandbox-success-header" role="status" aria-live="polite">
         <span className="sandbox-success-icon"><Check size={20} strokeWidth={3} aria-hidden="true" /></span>
@@ -196,7 +196,7 @@ export function StoreCheckout({ productIds, onComplete }: { productIds: string[]
           <label htmlFor="checkout-name">Full name<input id="checkout-name" name="name" required maxLength={100} autoComplete="name" /></label>
           <label htmlFor="checkout-email">Email address<input id="checkout-email" name="email" type="email" required maxLength={254} autoComplete="email" /></label>
           <label htmlFor="checkout-phone">Mobile number<input id="checkout-phone" name="phone" type="tel" inputMode="numeric" required pattern="[6-9][0-9]{9}" maxLength={10} title="Use a 10-digit Indian mobile number" autoComplete="tel" /></label>
-          {!sandbox && <label className="checkout-consent" htmlFor="checkout-terms"><input id="checkout-terms" name="terms" type="checkbox" required />I agree to the <Link to="/terms">Terms</Link> and <Link to="/privacy-policy">Privacy Policy</Link>, and understand that templates are digital downloads.</label>}
+          {!sandbox && <label className="checkout-consent" htmlFor="checkout-terms"><input id="checkout-terms" name="terms" type="checkbox" required /><span>I agree to the <Link to="/terms">Terms</Link> and <Link to="/privacy-policy">Privacy Policy</Link>, and understand that templates are digital downloads.</span></label>}
           <button type="submit">{sending ? <><Loader2 size={16} className="animate-spin" aria-hidden="true" />Please wait…</> : <>{order ? "Continue to payment" : sandbox ? "Test Cashfree checkout" : "Pay securely"}<ArrowUpRight size={16} aria-hidden="true" /></>}</button>
         </fieldset>
       </form>
